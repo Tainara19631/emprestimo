@@ -11,6 +11,7 @@ import com.projeto.emprestimos.model.Equipamento;
 import com.projeto.emprestimos.model.TipoEquipamento;
 import com.projeto.emprestimos.service.EquipamentoService;
 
+@CrossOrigin(origins = "http://localhost:5173")
 @RestController
 @RequestMapping("/equipamentos")
 public class EquipamentoController {
