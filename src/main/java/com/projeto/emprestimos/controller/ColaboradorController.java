@@ -5,12 +5,14 @@ import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.CrossOrigin;
 
 import com.projeto.emprestimos.model.Colaborador;
 import com.projeto.emprestimos.model.Emprestimo;
 import com.projeto.emprestimos.service.ColaboradorService;
 import com.projeto.emprestimos.service.EmprestimoService;
 
+@CrossOrigin(origins = "http://localhost:5173")
 @RestController
 @RequestMapping("/colaboradores")
 public class ColaboradorController {

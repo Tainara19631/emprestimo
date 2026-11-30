@@ -1,6 +1,9 @@
 
 import { useEffect, useState } from "react";
-import { buscarEquipamentos } from "../services/api";
+import {
+  buscarEquipamentos,
+  buscarColaboradores
+} from "../services/api";
 
 import {
   LayoutDashboard,
@@ -23,6 +26,8 @@ function Dashboard() {
     const [equipamentos, setEquipamentos] = useState([]);
     const [carregando, setCarregando] = useState(true);
     const [erro, setErro] = useState("");
+    const [colaboradores, setColaboradores] = useState([]);
+    const [carregandoColaboradores, setCarregandoColaboradores] = useState(true);
 
 useEffect(() => {
   async function carregarEquipamentos() {
@@ -39,6 +44,22 @@ useEffect(() => {
 
   carregarEquipamentos();
 }, []);
+
+useEffect(() => {
+  async function carregarColaboradores() {
+    try {
+      const dados = await buscarColaboradores();
+      setColaboradores(dados);
+    } catch (error) {
+      console.error("Erro ao buscar colaboradores:", error);
+    } finally {
+      setCarregandoColaboradores(false);
+    }
+  }
+
+  carregarColaboradores();
+}, []);
+
 console.log("Equipamentos recebidos da API:", equipamentos);
 console.log("Carregando:", carregando);
 console.log("Erro:", erro);
@@ -147,7 +168,7 @@ console.log("Erro:", erro);
               <span className="stat-description">GERAL</span>
             </div>
             <p>Total de equipamentos</p>
-            <h3>--</h3>
+            <h3>{carregando ? "..." : equipamentos.length}</h3>
             <span className="stat-footer">Equipamentos cadastrados</span>
           </div>
 
@@ -159,8 +180,12 @@ console.log("Erro:", erro);
               <span className="stat-description">DISPONÍVEIS</span>
             </div>
             <p>Disponíveis</p>
-            <h3>--</h3>
-            <span className="stat-footer">Prontos para empréstimo</span>
+            <h3>
+              {carregando
+                ? "..."
+                : equipamentos.filter((equipamento) => equipamento.disponivel).length}
+            </h3>
+                        <span className="stat-footer">Prontos para empréstimo</span>
           </div>
 
           <div className="stat-card">
@@ -171,7 +196,11 @@ console.log("Erro:", erro);
               <span className="stat-description">EM USO</span>
             </div>
             <p>Emprestados</p>
-            <h3>--</h3>
+            <h3>
+              {carregando
+                ? "..."
+                : equipamentos.filter((equipamento) => !equipamento.disponivel).length}
+            </h3>
             <span className="stat-footer">Com colaboradores</span>
           </div>
 
@@ -183,7 +212,9 @@ console.log("Erro:", erro);
               <span className="stat-description">PESSOAS</span>
             </div>
             <p>Colaboradores</p>
-            <h3>--</h3>
+            <h3>
+              {carregandoColaboradores ? "..." : colaboradores.length}
+            </h3>
             <span className="stat-footer">Cadastrados no sistema</span>
           </div>
         </section>
