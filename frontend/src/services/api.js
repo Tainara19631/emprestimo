@@ -19,3 +19,13 @@ export async function buscarColaboradores() {
 
   return resposta.json();
 }
+
+export async function buscarEmprestimos() {
+  const resposta = await fetch(`${API_URL}/emprestimos`);
+
+  if (!resposta.ok) {
+    throw new Error("Erro ao buscar empréstimos");
+  }
+
+  return resposta.json();
+}

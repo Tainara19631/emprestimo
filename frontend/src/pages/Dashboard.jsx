@@ -2,7 +2,8 @@
 import { useEffect, useState } from "react";
 import {
   buscarEquipamentos,
-  buscarColaboradores
+  buscarColaboradores,
+  buscarEmprestimos
 } from "../services/api";
 
 import {
@@ -28,6 +29,8 @@ function Dashboard() {
     const [erro, setErro] = useState("");
     const [colaboradores, setColaboradores] = useState([]);
     const [carregandoColaboradores, setCarregandoColaboradores] = useState(true);
+    const [emprestimos, setEmprestimos] = useState([]);
+    const [carregandoEmprestimos, setCarregandoEmprestimos] = useState(true);
 
 useEffect(() => {
   async function carregarEquipamentos() {
@@ -60,9 +63,22 @@ useEffect(() => {
   carregarColaboradores();
 }, []);
 
-console.log("Equipamentos recebidos da API:", equipamentos);
-console.log("Carregando:", carregando);
-console.log("Erro:", erro);
+useEffect(() => {
+  async function carregarEmprestimos() {
+    try {
+      const dados = await buscarEmprestimos();
+      setEmprestimos(dados);
+    } catch (error) {
+      console.error("Erro ao buscar empréstimos:", error);
+    } finally {
+      setCarregandoEmprestimos(false);
+    }
+  }
+
+  carregarEmprestimos();
+}, []);
+console.log("Empréstimos recebidos da API:", emprestimos);
+console.log("Carregando empréstimos:", carregandoEmprestimos);
   return (
     <div className="dashboard">
       <aside className="sidebar">
